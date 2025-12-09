@@ -7,7 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="main-wrapper">
+        <div class="container">
+            <h1 class="title">✨ Tic Tac Toe ✨</h1>
+            <p class="subtitle">Играй против AI и получай промокоды 🎁</p>
+
+            <div class="stats">
+                <div class="stat"><span id="wins">0</span><p>Победы</p></div>
+                <div class="stat"><span id="draws">0</span><p>Ничьи</p></div>
+                <div class="stat"><span id="losses">0</span><p>Поражения</p></div>
+            </div>
+
+            <div id="board" class="board"></div>
+
+            <div class="controls">
+                <button id="newGame">Новая игра</button>
+            </div>
+
+            <div id="promoPopup" class="popup hidden">
+                <p id="promoText"></p>
+                <button onclick="closePopup()">Закрыть</button>
+            </div>
+
+            <div id="losePopup" class="popup hidden">
+                <p>Вы проиграли! Хотите сыграть ещё раз?</p>
+                <button onclick="restartAfterLose()">Сыграть ещё раз</button>
+            </div>
+
+        </div>
+     </div>
     <script src="game.js"></script>
 </body>
 </html>

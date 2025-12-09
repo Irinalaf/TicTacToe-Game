@@ -1,0 +1,166 @@
+/* ФОН СТРАНИЦЫ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #f7ecff, #fdfbff, #f7ecff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;        
+}
+
+/* КАРТОЧКА ИГРЫ */
+.container {
+  width: 360px;
+  max-width: 100%;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(163, 120, 255, 0.35);
+  text-align: center;
+}
+
+/* ЗАГОЛОВОК И ПОДЗАГОЛОВОК */
+.title {
+  font-size: 28px;
+  margin: 4px 0 6px;
+  color: #7d4cdb;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  color: #8f7ac2;
+  font-size: 14px;
+}
+
+/* СТАТИСТИКА */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: #f6edff;
+  box-shadow: inset 0 0 10px rgba(166, 135, 245, 0.25);
+}
+
+.stat {
+  flex: 1;
+  font-size: 12px;
+  color: #8762d3;
+}
+
+.stat span {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7d4cdb;
+}
+
+/* ПОЛЕ 3×3 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 18px;
+  margin: 0 auto 18px auto;
+  width: fit-content;
+}
+
+/* КЛЕТКИ */
+.cell {
+  width: 96px;
+  height: 96px;
+  background: #ffffff;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  font-weight: 700;
+  color: #7d4cdb;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    4px 4px 14px rgba(151, 120, 225, 0.35),
+    -4px -4px 10px rgba(255, 255, 255, 0.9);
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+              background 0.15s ease;
+}
+
+.cell:hover {
+  transform: translateY(-3px);
+  background: #f4ecff;
+  box-shadow:
+    6px 6px 18px rgba(151, 120, 225, 0.4),
+    -4px -4px 10px rgba(255, 255, 255, 0.95);
+}
+
+.cell:active {
+  transform: translateY(-1px);
+}
+
+/* КНОПКА "НОВАЯ ИГРА" И КНОПКИ В ПОПАПАХ */
+button {
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #b888ff, #c966ff);
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(185, 136, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(185, 136, 255, 0.55);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(185, 136, 255, 0.45);
+}
+
+/* ПОПАПЫ (ПОБЕДА / ПРОИГРЫШ) */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 280px;
+  max-width: 90%;
+  padding: 22px 20px 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(87, 63, 135, 0.4);
+  text-align: center;
+  z-index: 10;
+  animation: popup-in 0.2s ease;
+}
+
+.popup p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #6f51b5;
+  font-weight: 600;
+}
+
+/* ЗАТЕМНЕНИЕ ФОНА ПОД ПОПАПОМ (по желанию можно добавить overlay) */
+.hidden {
+  display: none;
+}
+
+/* Анимация появления попапа */
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
